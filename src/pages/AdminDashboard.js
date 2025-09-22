@@ -9,7 +9,7 @@ const AdminDashboard = () => {
     { title: 'Total Centers', value: '24', change: '+3 this month', color: 'bg-blue-500' },
     { title: 'Active Practitioners', value: '156', change: '+12 this month', color: 'bg-green-500' },
     { title: 'Total Patients', value: '2,847', change: '+234 this month', color: 'bg-purple-500' },
-    { title: 'Monthly Revenue', value: '$45,230', change: '+18% from last month', color: 'bg-orange-500' }
+    { title: 'Monthly Revenue', value: '4,52,300', change: '+18% from last month', color: 'bg-orange-500' }
   ];
 
   return (

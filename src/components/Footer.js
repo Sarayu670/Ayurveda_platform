@@ -13,7 +13,7 @@ const Footer = () => {
                 <span className="text-white font-bold">A</span>
               </div>
               <span className="ml-2 text-lg font-bold text-ayurveda-secondary">
-                Ayurveda
+                AyurSutra
               </span>
             </div>
             <p className="text-gray-400 text-sm">

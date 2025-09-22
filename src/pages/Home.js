@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Loader from '../components/Loader';
+import ayurvedaImage from './assets/ayurveda2.jpg';
 
 const Home = () => {
   const [centers, setCenters] = useState([]);
@@ -27,26 +28,27 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-ayurveda-light via-ayurveda-accent to-ayurveda-secondary min-h-screen flex items-center">
-        <div className="absolute inset-0 bg-black opacity-10"></div>
+      <section className="relative min-h-screen flex items-center" style={{
+        backgroundImage: `linear-gradient(rgba(139, 90, 60, 0.6), rgba(212, 165, 116, 0.4)), url(${ayurvedaImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-ayurveda-dark mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-2xl" style={{ fontFamily: 'serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>
               Experience the Healing Power of Ayurveda
             </h1>
-            <p className="text-lg md:text-xl text-ayurveda-dark max-w-3xl mx-auto mb-8 leading-relaxed">
+            <p className="text-lg md:text-xl text-amber-50 max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-lg" style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.7)' }}>
               Discover ancient wisdom for modern wellness. Ayurveda offers personalized healing through natural remedies, 
               lifestyle guidance, and transformative Panchakarma therapies that detoxify, rejuvenate, and restore balance to your mind, body, and spirit.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/patient/booking" className="btn-primary text-lg px-8 py-4">
-                Book Therapy
-              </Link>
-              <Link to="/ritucharya" className="btn-secondary text-lg px-8 py-4">
+            <div className="flex justify-center">
+              <Link to="/ritucharya" className="btn-primary text-lg px-8 py-4">
                 Explore Ritucharya
               </Link>
             </div>

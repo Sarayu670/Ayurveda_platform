@@ -25,18 +25,12 @@ const Navbar = () => {
               <span className="text-white font-bold text-lg">A</span>
             </div>
             <span className="ml-2 text-xl font-bold text-ayurveda-primary dark:text-ayurveda-secondary">
-              Ayurveda
+              AyurSutra
             </span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link 
-              to="/patient/booking" 
-              className="text-gray-700 dark:text-gray-300 hover:text-ayurveda-primary transition-colors"
-            >
-              Book Therapy
-            </Link>
             <Link 
               to="/ritucharya" 
               className="text-gray-700 dark:text-gray-300 hover:text-ayurveda-primary transition-colors"
@@ -100,13 +94,6 @@ const Navbar = () => {
             className="md:hidden py-4 border-t border-gray-200 dark:border-gray-700"
           >
             <div className="flex flex-col space-y-4">
-              <Link 
-                to="/patient/booking" 
-                className="text-gray-700 dark:text-gray-300 hover:text-ayurveda-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                Book Therapy
-              </Link>
               <Link 
                 to="/ritucharya" 
                 className="text-gray-700 dark:text-gray-300 hover:text-ayurveda-primary transition-colors"
