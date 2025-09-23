@@ -50,6 +50,14 @@ const bookingSchema = new mongoose.Schema({
 
 const Booking = mongoose.model('Booking', bookingSchema);
 
+// Import new route handlers
+const therapyNotesRouter = require('./routes/therapyNotes');
+const chatbotRouter = require('./routes/chatbot');
+
+// Use imported routes
+app.use('/api/therapy-notes', therapyNotesRouter);
+app.use('/api/chatbot', chatbotRouter);
+
 // Auth Routes
 app.post('/api/auth/signup', async (req, res) => {
   try {

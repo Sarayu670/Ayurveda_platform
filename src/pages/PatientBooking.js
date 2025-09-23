@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import ProgressGraph from '../components/patient/ProgressGraph';
+import ChatBot from '../components/patient/ChatBot';
+import WellnessTips from '../components/patient/WellnessTips';
+import UpcomingAppointments from '../components/patient/UpcomingAppointments';
 
 const PatientBooking = () => {
   const { user } = useAuth();
@@ -233,7 +237,7 @@ const PatientBooking = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+    <div className="min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -262,15 +266,16 @@ const PatientBooking = () => {
               >
                 Book Therapy
               </button>
+
               <button
-                onClick={() => setActiveTab('progress')}
+                onClick={() => setActiveTab('dashboard')}
                 className={`px-6 py-2 rounded-md transition-colors ${
-                  activeTab === 'progress'
+                  activeTab === 'dashboard'
                     ? 'bg-ayurveda-primary text-white'
                     : 'text-gray-600 dark:text-gray-400 hover:text-ayurveda-primary'
                 }`}
               >
-                My Progress
+                🌿 Progress Dashboard
               </button>
             </div>
           </div>
@@ -404,78 +409,165 @@ const PatientBooking = () => {
             </div>
           )}
 
-          {/* Progress Tab */}
-          {activeTab === 'progress' && progressData && (
+
+
+          {/* Enhanced Progress Dashboard Tab */}
+          {activeTab === 'dashboard' && (
             <div className="space-y-8">
-              {/* Progress Overview */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="card text-center">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Treatment Progress</h3>
-                  <div className="text-3xl font-bold text-ayurveda-primary mb-2">
-                    {progressData.completedSessions}/{progressData.totalSessions}
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400">Sessions Completed</p>
-                </div>
-                
-                <div className="card text-center">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Health Score</h3>
-                  <div className="text-3xl font-bold text-green-600 mb-2">{progressData.healthScore}%</div>
-                  <p className="text-gray-600 dark:text-gray-400">Overall Wellness</p>
-                </div>
-                
-                <div className="card text-center">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Next Appointment</h3>
-                  <div className="text-lg font-semibold text-ayurveda-primary mb-2">
-                    {new Date(progressData.nextAppointment).toLocaleDateString()}
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400">{progressData.currentTreatment}</p>
-                </div>
-              </div>
-
-              {/* Progress Charts */}
-              <div className="card">
-                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Health Improvements</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {progressData.improvements.map((improvement, index) => (
-                    <ProgressChart
-                      key={index}
-                      metric={improvement.metric}
-                      before={improvement.before}
-                      after={improvement.after}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Treatment Timeline */}
-              <div className="card">
-                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Treatment Timeline</h3>
-                <div className="space-y-4">
-                  {[
-                    { date: '2024-01-15', treatment: 'Initial Consultation', status: 'completed' },
-                    { date: '2024-01-22', treatment: 'Panchakarma Session 1', status: 'completed' },
-                    { date: '2024-02-05', treatment: 'Abhyanga Massage', status: 'completed' },
-                    { date: '2024-02-19', treatment: 'Shirodhara Therapy', status: 'completed' },
-                    { date: '2024-03-05', treatment: 'Progress Review', status: 'completed' },
-                    { date: '2024-03-25', treatment: 'Follow-up Session', status: 'upcoming' }
-                  ].map((session, index) => (
-                    <div key={index} className="flex items-center space-x-4">
-                      <div className={`w-4 h-4 rounded-full ${
-                        session.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
-                      }`}></div>
-                      <div className="flex-1">
-                        <p className="font-medium text-gray-900 dark:text-white">{session.treatment}</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">{session.date}</p>
-                      </div>
-                      <span className={`px-2 py-1 rounded-full text-xs ${
-                        session.status === 'completed' 
-                          ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                          : 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-                      }`}>
-                        {session.status}
-                      </span>
+              {/* Progress Overview Card */}
+              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="text-center">
+                    <div className="bg-green-100 dark:bg-green-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-2xl">🌱</span>
                     </div>
-                  ))}
+                    <h3 className="font-semibold text-gray-800 dark:text-white">{progressData?.currentTreatment || 'Panchakarma Detox'}</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Current Therapy</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="bg-blue-100 dark:bg-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-2xl font-bold text-blue-600">{progressData?.totalSessions || 14}</span>
+                    </div>
+                    <h3 className="font-semibold text-gray-800 dark:text-white">Total Sessions</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Recommended</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="bg-green-100 dark:bg-green-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-2xl font-bold text-green-600">{progressData?.completedSessions || 8}</span>
+                    </div>
+                    <h3 className="font-semibold text-gray-800 dark:text-white">Completed</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Sessions Done</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="bg-purple-100 dark:bg-purple-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-2xl">📅</span>
+                    </div>
+                    <h3 className="font-semibold text-gray-800 dark:text-white">{progressData?.nextAppointment || '2024-03-25'}</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Next Appointment</p>
+                  </div>
+                </div>
+
+                {/* Achievements */}
+                <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+                  <h4 className="font-semibold text-gray-800 dark:text-white mb-4">Achievements 🏆</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {[
+                      { id: 1, title: 'First Week Complete', icon: '🎯', earned: true },
+                      { id: 2, title: 'Consistency Champion', icon: '⭐', earned: true },
+                      { id: 3, title: 'Halfway Hero', icon: '🏆', earned: true },
+                      { id: 4, title: 'Wellness Warrior', icon: '🌟', earned: false },
+                    ].map((achievement) => (
+                      <div
+                        key={achievement.id}
+                        className={`text-center p-3 rounded-lg border-2 transition-all ${
+                          achievement.earned
+                            ? 'border-green-300 bg-green-50 dark:border-green-600 dark:bg-green-900'
+                            : 'border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700'
+                        }`}
+                      >
+                        <div className="text-2xl mb-2">
+                          {achievement.earned ? achievement.icon : '🔒'}
+                        </div>
+                        <p className={`text-xs font-medium ${
+                          achievement.earned ? 'text-green-700 dark:text-green-300' : 'text-gray-500 dark:text-gray-400'
+                        }`}>
+                          {achievement.title}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Content Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Progress & Feedback */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Progress Graph */}
+                  {progressData && <ProgressGraph progressData={{
+                    currentTherapy: progressData.currentTreatment || 'Panchakarma Detox Program',
+                    progressPercentage: Math.round((progressData.completedSessions / progressData.totalSessions) * 100),
+                    symptomSeverity: [
+                      { session: 1, severity: 8, date: '2024-01-10' },
+                      { session: 2, severity: 7, date: '2024-01-12' },
+                      { session: 3, severity: 6, date: '2024-01-14' },
+                      { session: 4, severity: 5, date: '2024-01-16' },
+                      { session: 5, severity: 4, date: '2024-01-18' },
+                      { session: 6, severity: 4, date: '2024-01-20' },
+                      { session: 7, severity: 3, date: '2024-01-22' },
+                      { session: 8, severity: 2, date: '2024-01-24' },
+                    ]
+                  }} />}
+
+                  {/* Feedback Form */}
+                  <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4">Share Your Feedback 📝</h3>
+                    <form>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Therapy Type
+                          </label>
+                          <select className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="General">General</option>
+                            <option value="Abhyanga">Abhyanga</option>
+                            <option value="Shirodhara">Shirodhara</option>
+                            <option value="Pizhichil">Pizhichil</option>
+                            <option value="Kizhi">Kizhi</option>
+                            <option value="Udwarthanam">Udwarthanam</option>
+                          </select>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Symptom Severity: 5/10
+                          </label>
+                          <input
+                            type="range"
+                            min="1"
+                            max="10"
+                            defaultValue="5"
+                            className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer"
+                          />
+                          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
+                            <span>Minimal</span>
+                            <span>Moderate</span>
+                            <span>Severe</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          How are you feeling today?
+                        </label>
+                        <textarea
+                          placeholder="Share your experience, any side effects, improvements, or concerns..."
+                          className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 h-20 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        />
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => alert('Feedback submitted successfully! 🌿')}
+                        className="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
+                      >
+                        Submit Feedback 🌿
+                      </button>
+                    </form>
+                  </div>
+                </div>
+
+                {/* Right Column - Sidebar with Chat, Tips & Appointments */}
+                <div className="space-y-6">
+                  {/* Chat Assistant */}
+                  <ChatBot patientId={1} />
+                  
+                  {/* Wellness Tips */}
+                  <WellnessTips />
+                  
+                  {/* Upcoming Appointments */}
+                  <UpcomingAppointments />
                 </div>
               </div>
             </div>

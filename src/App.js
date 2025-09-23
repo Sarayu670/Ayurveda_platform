@@ -35,9 +35,11 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 };
 
 // Layout Component
-const Layout = ({ children }) => {
+const Layout = ({ children, isHomePage = false }) => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${
+      isHomePage ? '' : 'bg-ayurveda-cream'
+    }`}>
       <Navbar />
       <main className="flex-grow">
         {children}
@@ -56,7 +58,7 @@ function App() {
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={
-                <Layout>
+                <Layout isHomePage={true}>
                   <Home />
                 </Layout>
               } />
